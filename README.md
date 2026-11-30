@@ -25,3 +25,8 @@ Proyek ini bertujuan untuk melakukan pengujian perangkat lunak pada website bisn
 
 ## Status
 Persiapan Proyek
+
+## Progres 30/11/2026
+1. testing whitebox client account
+2. 4 fitur utama - PASS
+3. ditemukan 2 bug (login + no order)
