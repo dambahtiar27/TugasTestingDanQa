@@ -22,6 +22,7 @@ Proyek ini bertujuan untuk melakukan pengujian perangkat lunak pada website bisn
 - Anggota 2: Afriyati Rohma
 - Anggota 3: reyhan saputra
 - Anggota 4: ubay dillah
+- Anggota 5: Nursyifa
 
 ## Status
 Persiapan Proyek
