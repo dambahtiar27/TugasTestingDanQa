@@ -1,0 +1,16 @@
+Hasil load test Selenium (15 browser bersamaan)
+
+Login: paling cepat 44 detik, median ~60 detik, paling lambat 68 detik (rata-rata 58,8 detik)
+Bandingkan login sendirian: ~7 detik
+Per role: Sales rata-rata 61 detik, Client 54 detik, Finance 61 detik
+Total semua selesai dalam ~85 detik
+Kenapa lambat? Sebagian besar bukan servernya
+
+Test ini jalan di serverku yang CPU-nya cuma 1,5 core, dipaksa menjalankan 15 Chrome sekaligus. Start Chrome-nya saja sudah makan 10–20 detik per browser, belum lagi 15 bundle JS 1,22 MB di-parse barengan. Jadi angka 60 detik itu lebih menggambarkan mesin test yang kewalahan.
+Bukti servernya sebenarnya kuat
+Aku cek ulang pakai 15 request curl paralel (tanpa browser, jadi murni server):
+
+Sendirian: TTFB 0,53 detik
+15 bersamaan: TTFB 1,28–1,71 detik, semuanya HTTP 200
+Jadi servernya memang melambat sekitar 3x saat 15 request barengan, tapi tetap di bawah 2 detik dan tidak ada yang gagal. Artinya: kalau 15 orang login barengan di dunia nyata, mereka tetap bisa masuk, hanya sedikit lebih lambat — bukan lemot sampai 60 detik seperti di test Selenium ini.
+
